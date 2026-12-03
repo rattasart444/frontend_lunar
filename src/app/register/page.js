@@ -50,7 +50,7 @@ export default function Register() {
         title: "ข้อมูลไม่ครบ",
         text: "กรุณากรอกข้อมูลให้ครบทุกช่อง",
         confirmButtonText: "ตกลง",
-        confirmButtonColor: "#d4af37",
+        confirmButtonColor: "#b8860b",
       });
 
       return;
@@ -65,7 +65,7 @@ export default function Register() {
         title: "รหัสผ่านสั้นเกินไป",
         text: "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
         confirmButtonText: "ตกลง",
-        confirmButtonColor: "#d4af37",
+        confirmButtonColor: "#b8860b",
       });
 
       return;
@@ -99,7 +99,7 @@ export default function Register() {
           title: "สมัครสมาชิกสำเร็จ",
           text: "ยินดีต้อนรับสู่ Lunar",
           confirmButtonText: "เข้าสู่ระบบ",
-          confirmButtonColor: "#d4af37",
+          confirmButtonColor: "#b8860b",
         });
 
         router.push("/login");
@@ -113,11 +113,9 @@ export default function Register() {
         await Swal.fire({
           icon: "warning",
           title: "ข้อมูลไม่ถูกต้อง",
-          text:
-            result.message ||
-            "กรุณาตรวจสอบข้อมูลที่กรอกอีกครั้ง",
+          text: result.message || "กรุณาตรวจสอบข้อมูลที่กรอกอีกครั้ง",
           confirmButtonText: "ตกลง",
-          confirmButtonColor: "#d4af37",
+          confirmButtonColor: "#b8860b",
         });
 
         return;
@@ -132,7 +130,7 @@ export default function Register() {
           title: "Username ถูกใช้งานแล้ว",
           text: "กรุณาเลือก Username อื่น",
           confirmButtonText: "ตกลง",
-          confirmButtonColor: "#d4af37",
+          confirmButtonColor: "#b8860b",
         });
 
         return;
@@ -145,9 +143,7 @@ export default function Register() {
         await Swal.fire({
           icon: "error",
           title: "เซิร์ฟเวอร์มีปัญหา",
-          text:
-            result.message ||
-            "กรุณาลองใหม่อีกครั้งภายหลัง",
+          text: result.message || "กรุณาลองใหม่อีกครั้งภายหลัง",
           confirmButtonText: "ตกลง",
           confirmButtonColor: "#dc2626",
         });
@@ -161,9 +157,7 @@ export default function Register() {
       await Swal.fire({
         icon: "error",
         title: "สมัครสมาชิกไม่สำเร็จ",
-        text:
-          result.message ||
-          `Status ${response.status}`,
+        text: result.message || `Status ${response.status}`,
         confirmButtonText: "ตกลง",
         confirmButtonColor: "#dc2626",
       });
@@ -183,60 +177,49 @@ export default function Register() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0b0b0b] text-white flex items-center justify-center px-4 py-10">
-
-      {/* Background */}
+    <main className="min-h-screen bg-[#faf9f6] text-stone-900 flex items-center justify-center px-4 py-10 relative overflow-hidden">
+      {/* Background Glow โทนสว่าง */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-[-200px] left-[-150px] w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px]" />
-
-        <div className="absolute bottom-[-200px] right-[-150px] w-[500px] h-[500px] bg-yellow-500/10 rounded-full blur-[120px]" />
+        <div className="absolute top-[-200px] left-[-150px] w-[500px] h-[500px] bg-amber-300/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-200px] right-[-150px] w-[500px] h-[500px] bg-orange-200/25 rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 w-full max-w-lg">
-
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
-            <h1 className="text-5xl font-serif tracking-[0.25em] text-white">
+            <h1 className="text-5xl font-serif tracking-[0.25em] text-stone-900">
               LUNAR
             </h1>
           </Link>
 
-          <p className="text-xs tracking-[0.35em] text-gray-500 uppercase mt-3">
+          <p className="text-xs tracking-[0.35em] text-amber-700/80 uppercase mt-3 font-medium">
             Luxury Timepieces
           </p>
         </div>
 
         {/* Register Card */}
-        <div className="bg-[#121212] border border-white/10 rounded-3xl p-7 md:p-9 shadow-2xl">
-
+        <div className="bg-white/95 backdrop-blur-sm border border-stone-200/80 rounded-3xl p-7 md:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-amber-400/30 mb-4">
-              <span className="text-2xl">
-                ⌚
-              </span>
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-50 border border-amber-200 mb-4">
+              <span className="text-2xl">⌚</span>
             </div>
 
-            <h2 className="text-2xl font-serif text-white">
+            <h2 className="text-2xl font-serif text-stone-900">
               สร้างบัญชีใหม่
             </h2>
 
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-stone-500 mt-2">
               สมัครสมาชิกเพื่อเริ่มต้นการเดินทางกับ Lunar
             </p>
           </div>
 
-          <form
-            onSubmit={handleRegisterSubmit}
-            className="space-y-5"
-          >
-
+          <form onSubmit={handleRegisterSubmit} className="space-y-5">
             {/* First + Last Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
               <div>
-                <label className="block text-xs tracking-widest uppercase text-gray-400 mb-2">
+                <label className="block text-xs tracking-widest uppercase text-stone-600 font-medium mb-2">
                   ชื่อ
                 </label>
 
@@ -248,21 +231,23 @@ export default function Register() {
                   placeholder="ชื่อ"
                   className="
                     w-full
-                    bg-[#0b0b0b]
-                    border border-white/10
+                    bg-stone-50
+                    border border-stone-200
                     rounded-xl
                     px-4 py-3
-                    text-white
-                    placeholder:text-gray-600
+                    text-stone-900
+                    placeholder:text-stone-400
                     outline-none
-                    focus:border-amber-400
+                    focus:bg-white
+                    focus:border-amber-600
+                    focus:ring-2 focus:ring-amber-600/10
                     transition
                   "
                 />
               </div>
 
               <div>
-                <label className="block text-xs tracking-widest uppercase text-gray-400 mb-2">
+                <label className="block text-xs tracking-widest uppercase text-stone-600 font-medium mb-2">
                   นามสกุล
                 </label>
 
@@ -274,24 +259,25 @@ export default function Register() {
                   placeholder="นามสกุล"
                   className="
                     w-full
-                    bg-[#0b0b0b]
-                    border border-white/10
+                    bg-stone-50
+                    border border-stone-200
                     rounded-xl
                     px-4 py-3
-                    text-white
-                    placeholder:text-gray-600
+                    text-stone-900
+                    placeholder:text-stone-400
                     outline-none
-                    focus:border-amber-400
+                    focus:bg-white
+                    focus:border-amber-600
+                    focus:ring-2 focus:ring-amber-600/10
                     transition
                   "
                 />
               </div>
-
             </div>
 
             {/* Username */}
             <div>
-              <label className="block text-xs tracking-widest uppercase text-gray-400 mb-2">
+              <label className="block text-xs tracking-widest uppercase text-stone-600 font-medium mb-2">
                 ชื่อเล่น
               </label>
 
@@ -304,14 +290,16 @@ export default function Register() {
                 placeholder="ใส่ชื่อเล่นของคุณ"
                 className="
                   w-full
-                  bg-[#0b0b0b]
-                  border border-white/10
+                  bg-stone-50
+                  border border-stone-200
                   rounded-xl
                   px-4 py-3
-                  text-white
-                  placeholder:text-gray-600
+                  text-stone-900
+                  placeholder:text-stone-400
                   outline-none
-                  focus:border-amber-400
+                  focus:bg-white
+                  focus:border-amber-600
+                  focus:ring-2 focus:ring-amber-600/10
                   transition
                 "
               />
@@ -319,7 +307,7 @@ export default function Register() {
 
             {/* Email */}
             <div>
-              <label className="block text-xs tracking-widest uppercase text-gray-400 mb-2">
+              <label className="block text-xs tracking-widest uppercase text-stone-600 font-medium mb-2">
                 อีเมล
               </label>
 
@@ -332,14 +320,16 @@ export default function Register() {
                 placeholder="ใส่อีเมลของคุณ"
                 className="
                   w-full
-                  bg-[#0b0b0b]
-                  border border-white/10
+                  bg-stone-50
+                  border border-stone-200
                   rounded-xl
                   px-4 py-3
-                  text-white
-                  placeholder:text-gray-600
+                  text-stone-900
+                  placeholder:text-stone-400
                   outline-none
-                  focus:border-amber-400
+                  focus:bg-white
+                  focus:border-amber-600
+                  focus:ring-2 focus:ring-amber-600/10
                   transition
                 "
               />
@@ -347,7 +337,7 @@ export default function Register() {
 
             {/* Password */}
             <div>
-              <label className="block text-xs tracking-widest uppercase text-gray-400 mb-2">
+              <label className="block text-xs tracking-widest uppercase text-stone-600 font-medium mb-2">
                 รหัสผ่าน
               </label>
 
@@ -360,33 +350,33 @@ export default function Register() {
                 placeholder="ใส่รหัสผ่าน"
                 className="
                   w-full
-                  bg-[#0b0b0b]
-                  border border-white/10
+                  bg-stone-50
+                  border border-stone-200
                   rounded-xl
                   px-4 py-3
-                  text-white
-                  placeholder:text-gray-600
+                  text-stone-900
+                  placeholder:text-stone-400
                   outline-none
-                  focus:border-amber-400
+                  focus:bg-white
+                  focus:border-amber-600
+                  focus:ring-2 focus:ring-amber-600/10
                   transition
                 "
               />
 
-              <p className="text-xs text-gray-600 mt-2">
+              <p className="text-xs text-stone-500 mt-2">
                 รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร
               </p>
             </div>
 
             {/* Terms */}
-            <label className="flex items-start gap-3 text-sm text-gray-500 cursor-pointer">
+            <label className="flex items-start gap-3 text-sm text-stone-600 cursor-pointer">
               <input
                 type="checkbox"
-                className="mt-1 accent-amber-400"
+                className="mt-1 accent-amber-600 rounded"
               />
 
-              <span>
-                ฉันยอมรับ Terms และ Privacy Policy
-              </span>
+              <span>ฉันยอมรับ Terms และ Privacy Policy</span>
             </label>
 
             {/* Button */}
@@ -395,57 +385,52 @@ export default function Register() {
               disabled={loading}
               className="
                 w-full
-                bg-white
-                text-black
+                bg-stone-900
+                text-white
                 rounded-xl
                 py-3.5
                 font-medium
                 tracking-wide
-                hover:bg-amber-400
+                hover:bg-amber-700
+                shadow-md shadow-stone-900/10
                 transition
                 disabled:opacity-50
                 disabled:cursor-not-allowed
               "
             >
-              {loading
-                ? "กำลังสมัครสมาชิก..."
-                : "สร้างบัญชี"}
+              {loading ? "กำลังสมัครสมาชิก..." : "สร้างบัญชี"}
             </button>
-
           </form>
 
           {/* Login */}
-          <div className="text-center mt-7 pt-6 border-t border-white/10">
-            <p className="text-sm text-gray-500">
-              มีบัญชีอยู่แล้ว?
-            </p>
+          <div className="text-center mt-7 pt-6 border-t border-stone-200/80">
+            <p className="text-sm text-stone-500">มีบัญชีอยู่แล้ว?</p>
 
             <Link
               href="/login"
               className="
                 inline-block
                 mt-2
-                text-amber-400
-                hover:text-amber-300
+                font-medium
+                text-amber-700
+                hover:text-amber-600
                 transition
               "
             >
               เข้าสู่ระบบ
             </Link>
           </div>
-
         </div>
 
         {/* Back Home */}
         <div className="text-center mt-6">
           <Link
             href="/"
-            className="text-sm text-gray-600 hover:text-white transition"
+            className="text-sm text-stone-500 hover:text-stone-900 transition"
           >
             ← กลับหน้าแรก
           </Link>
         </div>
-
       </div>
     </main>
   );
